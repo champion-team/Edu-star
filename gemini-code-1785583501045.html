@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduStar Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-md border-b-4 border-emerald-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-emerald-600 p-2.5 rounded-xl shadow-lg flex items-center justify-center">
+                        <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <a href="index.html" class="text-2xl font-black tracking-wider text-white hover:text-emerald-400 transition">EduStar <span class="text-emerald-400">Academy</span></a>
+                        <p class="text-xs text-slate-300 font-medium tracking-wide">Owner & Admin Control Center</p>
+                    </div>
+                </div>
+                <nav class="flex items-center space-x-6 text-sm font-semibold">
+                    <a href="index.html" class="hover:text-emerald-400 transition">Home</a>
+                    <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl transition">Sign Out</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Content Hub -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Access Denied Banner (Hidden if Owner/Admin) -->
+        <div id="access-denied" class="hidden bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-2xl mb-8 flex items-center space-x-4">
+            <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+            <div>
+                <h3 class="font-bold">Access Denied</h3>
+                <p class="text-sm">You must be logged in as Primary Owner (`owner19co@gmail.com`) or an approved Admin to access this dashboard.</p>
+            </div>
+        </div>
+
+        <!-- Dashboard Wrapper -->
+        <div id="dashboard-content" class="space-y-8">
+            
+            <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Secure Dashboard</span>
+                    <h1 id="admin-welcome-title" class="text-3xl font-black mt-2">Welcome, Admin</h1>
+                    <p class="text-slate-400 text-sm mt-1">Manage platform subjects, resources, and administrator privileges.</p>
+                </div>
+                <div class="mt-4 md:mt-0 bg-slate-800 px-5 py-3 rounded-2xl border border-slate-700">
+                    <p class="text-xs text-slate-400">Role Status</p>
+                    <p id="admin-role-badge" class="text-emerald-400 font-black text-sm uppercase">Owner Privilege Active</p>
+                </div>
+            </div>
+
+            <!-- Owner Exclusive Section: Invite / Approve Admins -->
+            <div id="owner-section" class="bg-white rounded-3xl p-8 shadow-lg border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center space-x-2">
+                    <i class="fa-solid fa-user-shield text-emerald-600"></i>
+                    <span>Owner Privileges: Invite / Authorize Admin Emails</span>
+                </h2>
+                <p class="text-slate-500 text-sm mb-6">Only the Primary Owner (`owner19co@gmail.com`) can authorize new admin accounts.</p>
+                
+                <form id="invite-admin-form" class="flex gap-4 mb-6">
+                    <input type="email" id="new-admin-email" required placeholder="New admin email address..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl p-3.5 font-medium text-slate-900 focus:outline-none focus:border-emerald-600">
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-3.5 rounded-xl shadow transition">Authorize Admin</button>
+                </form>
+
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Currently Authorized Admins</h3>
+                <ul id="admin-list" class="divide-y divide-slate-100 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <!-- Populated dynamically -->
+                </ul>
+            </div>
+
+            <!-- Platform Statistics & Shortcuts -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow border border-slate-200 flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-black text-slate-900">4</h4>
+                        <p class="text-xs text-slate-500 font-bold uppercase">Main Academic Subjects</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow border border-slate-200 flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-black text-slate-900">16</h4>
+                        <p class="text-xs text-slate-500 font-bold uppercase">Resource Categories</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow border border-slate-200 flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-black text-slate-900" id="admin-count-display">1</h4>
+                        <p class="text-xs text-slate-500 font-bold uppercase">Active Admins</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm font-medium">&copy; 2026 EduStar Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const user = JSON.parse(localStorage.getItem('edustar_user')) || { role: 'guest' };
+
+        if (user.role !== 'owner' && user.role !== 'admin') {
+            document.getElementById('access-denied').classList.remove('hidden');
+            document.getElementById('dashboard-content').classList.add('hidden');
+        } else {
+            document.getElementById('admin-welcome-title').innerText = `Welcome, ${user.name || user.email}`;
+            document.getElementById('admin-role-badge').innerText = `${user.role.toUpperCase()} PRIVILEGE ACTIVE`;
+
+            if (user.role !== 'owner') {
+                // Hide owner-only section
+                document.getElementById('owner-section').classList.add('hidden');
+            }
+        }
+
+        // Render Admin List
+        function renderAdminList() {
+            const admins = JSON.parse(localStorage.getItem('edustar_admins')) || ['owner19co@gmail.com'];
+            document.getElementById('admin-count-display').innerText = admins.length;
+            const listEl = document.getElementById('admin-list');
+            listEl.innerHTML = admins.map(email => `
+                <li class="py-3 px-2 flex justify-between items-center text-sm font-medium text-slate-700">
+                    <span class="flex items-center space-x-2"><i class="fa-solid fa-envelope text-emerald-600"></i><span>${email}</span></span>
+                    <span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-full">Authorized</span>
+                </li>
+            `).join('');
+        }
+        renderAdminList();
+
+        document.getElementById('invite-admin-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('new-admin-email').value.trim();
+            if(!emailInput) return;
+
+            let admins = JSON.parse(localStorage.getItem('edustar_admins')) || ['owner19co@gmail.com'];
+            if(!admins.includes(emailInput)) {
+                admins.push(emailInput);
+                localStorage.setItem('edustar_admins', JSON.stringify(admins));
+                alert(`Successfully authorized ${emailInput} as Admin!`);
+                document.getElementById('new-admin-email').value = '';
+                renderAdminList();
+            } else {
+                alert('This email is already authorized.');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('edustar_user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

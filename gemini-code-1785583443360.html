@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Leaf - EduStar Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-md border-b-4 border-emerald-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-emerald-600 p-2.5 rounded-xl shadow-lg flex items-center justify-center">
+                        <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <a href="index.html" class="text-2xl font-black tracking-wider text-white hover:text-emerald-400 transition">EduStar <span class="text-emerald-400">Academy</span></a>
+                        <p class="text-xs text-slate-300 font-medium tracking-wide">O/L Maths & A/L Physical Science Hub</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold">
+                    <a href="index.html" class="hover:text-emerald-400 transition">Home</a>
+                    <a href="admin.html" id="nav-admin" class="hidden bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg transition">Admin Dashboard</a>
+                    <a href="login.html" id="nav-auth" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl shadow transition">Sign In / Register</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Banner -->
+    <div class="bg-slate-900 text-white py-10 px-4 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-sm text-slate-400 mb-2">
+                <a href="index.html" class="hover:text-white">Home</a> <i class="fa-solid fa-chevron-right text-xs mx-2"></i> 
+                <a href="#" id="subject-crumb" class="hover:text-white">Subject</a> <i class="fa-solid fa-chevron-right text-xs mx-2"></i> 
+                <span id="page-crumb" class="text-emerald-400 font-semibold">Resource</span>
+            </div>
+            <h1 id="leaf-title" class="text-3xl sm:text-4xl font-black tracking-tight">Loading Resource...</h1>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- STUDENT VIEW AREA -->
+        <div id="student-view" class="space-y-8">
+            
+            <!-- Rich Text / Announcements Section -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-circle-info text-emerald-600"></i>
+                    <span>Instructions & Announcements</span>
+                </h2>
+                <div id="display-text-content" class="prose text-slate-700 leading-relaxed text-base">
+                    Loading content instructions...
+                </div>
+            </div>
+
+            <!-- Video Player Embed Section -->
+            <div id="video-section" class="bg-white rounded-2xl p-8 shadow-lg border border-slate-200 hidden">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-video text-emerald-600"></i>
+                    <span>Video Class / Recording</span>
+                </h2>
+                <div class="aspect-w-16 aspect-h-9 rounded-xl overflow-hidden bg-slate-900 shadow-inner">
+                    <div id="video-container" class="w-full h-96 flex items-center justify-center text-slate-400">
+                        <p>No video attached for this section.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- External Links Section -->
+            <div id="external-links-section" class="bg-white rounded-2xl p-8 shadow-lg border border-slate-200 hidden">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-link text-emerald-600"></i>
+                    <span>External Resource Links</span>
+                </h2>
+                <ul id="external-links-list" class="space-y-3">
+                    <!-- Populated dynamically -->
+                </ul>
+            </div>
+
+            <!-- Attachment Download List -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-file-arrow-down text-emerald-600"></i>
+                    <span>Downloadable Attachments (PDF, DOCX, Images)</span>
+                </h2>
+                <div id="attachments-list" class="divide-y divide-slate-100">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ADMIN CONTENT MANAGEMENT PANEL (Visible ONLY to Owner / Admins) -->
+        <div id="admin-uploader-panel" class="hidden mt-12 bg-slate-900 text-white rounded-2xl p-8 shadow-2xl border-2 border-blue-500">
+            <div class="flex items-center justify-between pb-6 border-b border-slate-800 mb-6">
+                <div>
+                    <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Admin Editor Mode</span>
+                    <h2 class="text-2xl font-black mt-2">Manage Leaf Content & Attachments</h2>
+                </div>
+                <i class="fa-solid fa-screwdriver-wrench text-3xl text-blue-400"></i>
+            </div>
+
+            <form id="content-manage-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">Rich Instructions / Announcement Text</label>
+                    <textarea id="admin-text-input" rows="5" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-blue-500" placeholder="Enter instructions, notes or syllabus details..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">Video Embed URL (YouTube or Direct Link)</label>
+                        <input type="text" id="admin-video-input" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-blue-500" placeholder="https://www.youtube.com/embed/...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">External Resource Link</label>
+                        <input type="text" id="admin-link-input" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-blue-500" placeholder="https://example.com/resource">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">Upload File Attachment (PDF, DOCX, JPG, PNG, MP4)</label>
+                    <div class="border-2 border-dashed border-slate-700 rounded-xl p-6 text-center hover:border-blue-500 transition bg-slate-800/50">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-blue-400 mb-2"></i>
+                        <input type="file" id="admin-file-input" class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700">
+                        <p class="text-xs text-slate-400 mt-2">Max file size: 50MB. Drag & drop or browse.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end space-x-4 pt-4 border-t border-slate-800">
+                    <button type="button" id="btn-delete-resource" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl transition">Delete</button>
+                    <button type="button" id="btn-edit-resource" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-xl transition">Edit</button>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition">Publish Changes</button>
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- RESTRICTED ACCESS MODAL -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border border-slate-200 text-center relative animate-fade-in">
+            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-2xl mx-auto flex items-center justify-center text-3xl mb-6 shadow-inner">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 mb-3">Authentication Required</h3>
+            <p id="auth-modal-message" class="text-slate-600 text-base leading-relaxed mb-8">
+                Please log in to access EduStar Academy resources and you cannot student access without owner permission. Please 'Get Informations'.
+            </p>
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-left mb-8 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Get Information (Contact Us):</p>
+                <p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-envelope text-emerald-600 mr-2"></i> Email: <a href="mailto:c3team@gmail.com" class="text-emerald-600 hover:underline">c3team@gmail.com</a></p>
+                <p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-phone text-emerald-600 mr-2"></i> Call: <a href="tel:0789592632" class="text-emerald-600 hover:underline">0789592632</a></p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="index.html" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-xl transition">Return Home</a>
+                <a href="login.html" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg transition">Log In Now</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm font-medium">&copy; 2026 EduStar Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Leaf Page Logic & Access Control Execution
+        const urlParams = new URLSearchParams(window.location.search);
+        const sub = urlParams.get('sub') || 'ol-maths';
+        const cat = urlParams.get('cat') || 'theory';
+        const opt = urlParams.get('opt') || 'notes';
+
+        const subjectsMap = {
+            'ol-maths': 'O/L Maths (O/L கணிதம்)',
+            'al-chemistry': 'A/L Chemistry (இரசாயனவியல்)',
+            'al-physics': 'A/L Physics (பௌதீகவியல்)',
+            'al-comb-maths': 'A/L Combined Maths (இணைந்த கணிதம்)'
+        };
+
+        document.getElementById('subject-crumb').innerText = subjectsMap[sub] || 'Subject';
+        document.getElementById('subject-crumb').href = `subject.html?sub=${sub}`;
+        document.getElementById('page-crumb').innerText = `${cat.toUpperCase()} / ${opt.toUpperCase()}`;
+        document.getElementById('leaf-title').innerText = `${subjectsMap[sub]} - ${opt.replace(/-/g, ' ').toUpperCase()}`;
+
+        // Check Access Permissions
+        // Past Papers are PUBLIC & FREE. All other categories require Student or Admin login.
+        const currentUser = JSON.parse(localStorage.getItem('edustar_user')) || { role: 'guest' };
+        
+        const isPastPapers = (cat === 'papers' && opt === 'past-papers');
+
+        if (!isPastPapers && currentUser.role === 'guest') {
+            // Show Restricted Access Modal
+            document.getElementById('auth-modal').classList.remove('hidden');
+        } else {
+            // Load Content
+            loadLeafContent(sub, cat, opt);
+        }
+
+        // Show Admin Uploader if user is Admin or Owner
+        if (currentUser.role === 'admin' || currentUser.role === 'owner') {
+            document.getElementById('admin-uploader-panel').classList.remove('hidden');
+        }
+
+        // Handle Admin Publish Form Submission
+        document.getElementById('content-manage-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const textContent = document.getElementById('admin-text-input').value;
+            const videoUrl = document.getElementById('admin-video-input').value;
+            const linkUrl = document.getElementById('admin-link-input').value;
+            const fileInput = document.getElementById('admin-file-input').files[0];
+
+            const resourceKey = `edustar_res_${sub}_${cat}_${opt}`;
+            const resourceData = {
+                text: textContent || 'Welcome to EduStar Academy resource page. Comprehensive study materials will be uploaded here.',
+                video: videoUrl,
+                link: linkUrl,
+                file: fileInput ? { name: fileInput.name, size: (fileInput.size / (1024*1024)).toFixed(2) + ' MB' } : { name: 'Sample_Module_Guide.pdf', size: '2.4 MB' }
+            };
+
+            localStorage.setItem(resourceKey, JSON.stringify(resourceData));
+            alert('Resource updated successfully and published!');
+            location.reload();
+        });
+
+        function loadLeafContent(s, c, o) {
+            const resourceKey = `edustar_res_${s}_${c}_${o}`;
+            const saved = JSON.parse(localStorage.getItem(resourceKey));
+
+            const defaultData = {
+                text: `Welcome to the official ${opt.replace(/-/g, ' ').toUpperCase()} section for ${subjectsMap[s]}. Please review the announcements, download attached documents, or watch the recorded classes below.`,
+                video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+                link: 'https://nie.lk',
+                file: { name: `${s}_${o}_Document_v1.pdf`, size: '3.1 MB' }
+            };
+
+            const data = saved || defaultData;
+
+            document.getElementById('display-text-content').innerHTML = `<p>${data.text}</p>`;
+            
+            if(data.video) {
+                document.getElementById('video-section').classList.remove('hidden');
+                let embedUrl = data.video;
+                if(embedUrl.includes('watch?v=')) {
+                    embedUrl = embedUrl.replace('watch?v=', 'embed/');
+                }
+                document.getElementById('video-container').innerHTML = `<iframe class="w-full h-full" src="${embedUrl}" frameborder="0" allowfullscreen></iframe>`;
+            }
+
+            if(data.link) {
+                document.getElementById('external-links-section').classList.remove('hidden');
+                document.getElementById('external-links-list').innerHTML = `
+                    <li>
+                        <a href="${data.link}" target="_blank" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 rounded-xl border border-slate-200 transition font-medium">
+                            <span class="flex items-center space-x-3">
+                                <i class="fa-solid fa-external-link-alt text-emerald-600 text-lg"></i>
+                                <span>Official Reference Portal Link</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </li>
+                `;
+            }
+
+            document.getElementById('attachments-list').innerHTML = `
+                <div class="flex items-center justify-between py-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">${data.file.name}</h4>
+                            <p class="text-xs text-slate-500">File size: ${data.file.size} &bull; Verified Secure Download</p>
+                        </div>
+                    </div>
+                    <button onclick="alert('Downloading ${data.file.name}...')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center space-x-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download</span>
+                    </button>
+                </div>
+            `;
+            
+            // Populate admin inputs with current data if available
+            document.getElementById('admin-text-input').value = data.text;
+            document.getElementById('admin-video-input').value = data.video || '';
+            document.getElementById('admin-link-input').value = data.link || '';
+        }
+    </script>
+</body>
+</html>

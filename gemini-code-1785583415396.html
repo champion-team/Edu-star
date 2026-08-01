@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Hub - EduStar Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-md border-b-4 border-emerald-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-emerald-600 p-2.5 rounded-xl shadow-lg flex items-center justify-center">
+                        <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <a href="index.html" class="text-2xl font-black tracking-wider text-white hover:text-emerald-400 transition">EduStar <span class="text-emerald-400">Academy</span></a>
+                        <p class="text-xs text-slate-300 font-medium tracking-wide">O/L Maths & A/L Physical Science Hub</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold">
+                    <a href="index.html" class="hover:text-emerald-400 transition">Home</a>
+                    <a href="admin.html" id="nav-admin" class="hidden bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg transition">Admin Dashboard</a>
+                    <a href="login.html" id="nav-auth" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl shadow transition">Sign In / Register</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Breadcrumb Banner -->
+    <div class="bg-slate-900 text-white py-12 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-sm text-slate-400 mb-2">
+                <a href="index.html" class="hover:text-white">Home</a> <i class="fa-solid fa-chevron-right text-xs mx-2"></i> <span id="breadcrumb-subject" class="text-emerald-400 font-semibold">Subject</span>
+            </div>
+            <h1 id="subject-title" class="text-3xl sm:text-5xl font-black tracking-tight">Loading Subject...</h1>
+        </div>
+    </div>
+
+    <!-- Sub-Head Categories Hub Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- 1. THEORY CARD -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl transition">
+                <div class="p-6">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Theory</h3>
+                    <p class="text-xs text-slate-500 mb-4 font-medium">Comprehensive syllabus modules and notes.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="leaf.html" data-category="theory" data-option="syllabus" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700 transition"><span>Syllabus</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="theory" data-option="notes" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700 transition"><span>Notes</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="theory" data-option="short-notes" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700 transition"><span>Short Notes</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. PAPERS CARD -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl transition">
+                <div class="p-6">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Papers</h3>
+                    <p class="text-xs text-slate-500 mb-4 font-medium">Past papers, models, and exams. <span class="text-emerald-600 font-semibold block">Past papers are Free & Public</span></p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="leaf.html" data-category="papers" data-option="past-papers" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 font-medium text-slate-700 transition"><span>Past Papers (Free)</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="papers" data-option="model-papers" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 font-medium text-slate-700 transition"><span>Model Papers</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="papers" data-option="seminar-papers" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 font-medium text-slate-700 transition"><span>Seminar Papers</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="papers" data-option="exam" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-blue-700 font-medium text-slate-700 transition"><span>Exam</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. CLASSES CARD -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl transition">
+                <div class="p-6">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Classes</h3>
+                    <p class="text-xs text-slate-500 mb-4 font-medium">Video classes, discussions, and seminar schedules.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="leaf.html" data-category="classes" data-option="theory-class" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 font-medium text-slate-700 transition"><span>Theory Class</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="classes" data-option="revision-class" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 font-medium text-slate-700 transition"><span>Revision Class</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="classes" data-option="paper-discussion" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 font-medium text-slate-700 transition"><span>Paper Discussion</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="classes" data-option="seminars" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 font-medium text-slate-700 transition"><span>Seminars [Paid & Free]</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4. EXAMINATION CARD -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl transition">
+                <div class="p-6">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2">Examination</h3>
+                    <p class="text-xs text-slate-500 mb-4 font-medium">Tests and assessments to gauge your mastery.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="leaf.html" data-category="examination" data-option="final-test" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 hover:text-teal-700 font-medium text-slate-700 transition"><span>Final Test</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="examination" data-option="term-test" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 hover:text-teal-700 font-medium text-slate-700 transition"><span>Term Test</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="examination" data-option="unit-test" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 hover:text-teal-700 font-medium text-slate-700 transition"><span>Unit Test</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                        <li><a href="leaf.html" data-category="examination" data-option="special-test" class="sub-link flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-teal-50 hover:text-teal-700 font-medium text-slate-700 transition"><span>Special Test</span><i class="fa-solid fa-angle-right text-xs"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm font-medium">&copy; 2026 EduStar Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Set dynamic titles based on URL query param
+        const urlParams = new URLSearchParams(window.location.search);
+        const sub = urlParams.get('sub') || 'ol-maths';
+        const subjectsMap = {
+            'ol-maths': 'O/L Maths (O/L கணிதம்)',
+            'al-chemistry': 'A/L Chemistry (இரசாயனவியல்)',
+            'al-physics': 'A/L Physics (பௌதீகவியல்)',
+            'al-comb-maths': 'A/L Combined Maths (இணைந்த கணிதம்)'
+        };
+        document.getElementById('subject-title').innerText = subjectsMap[sub] || 'Subject Hub';
+        document.getElementById('breadcrumb-subject').innerText = subjectsMap[sub] || 'Subject';
+
+        // Append sub and category parameters to all sub-links
+        document.querySelectorAll('.sub-link').forEach(link => {
+            const cat = link.getAttribute('data-category');
+            const opt = link.getAttribute('data-option');
+            link.href = `leaf.html?sub=${sub}&cat=${cat}&opt=${opt}`;
+        });
+    </script>
+</body>
+</html>
